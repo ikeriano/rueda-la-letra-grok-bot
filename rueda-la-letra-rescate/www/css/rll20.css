@@ -1,0 +1,552 @@
+/* Rueda la Letra 2.0 · grafismo copiado del programa real (Telecinco) */
+#r20{position:fixed;inset:0;z-index:42;font-family:F,sans-serif;color:#fff;overflow:hidden;display:none;user-select:none;-webkit-user-select:none}
+#r20.on{display:block}
+#r20 .bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#2b6dff 0%,#1736b8 38%,#120a6e 75%,#0a0640 100%)}
+#r20 .bg.pur{background:radial-gradient(ellipse at 50% 45%,#7a3cff 0%,#4a20c8 40%,#24107a 75%,#140850 100%)}
+#r20 .bg::before{content:"";position:absolute;inset:-10%;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 34px,#ffffff10 35px 37px,transparent 38px 70px);opacity:.8}
+#r20 .bubbles{position:absolute;inset:0;pointer-events:none}
+#r20 .bubbles i{position:absolute;width:5.4vh;height:5.4vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fd3ff,#2a7bff 55%,#1840b0);box-shadow:0 0 1vh #5ad0ff99;font-style:normal;font-family:T;font-size:2.8vh;display:flex;align-items:center;justify-content:center;opacity:.45;animation:r20f 7s ease-in-out infinite alternate}
+@keyframes r20f{to{transform:translateY(-2.5vh)}}
+#r20 .layer{position:absolute;inset:0}
+#r20 .sub{position:absolute;left:50%;transform:translateX(-50%);bottom:1.2vh;max-width:86%;background:#000a;border-radius:1vh;padding:.6vh 1.4vh;font-size:max(12px,3.3vh);line-height:1.2;text-align:center;display:none;z-index:9}
+#r20 .sub b{color:#ffd23a;margin-right:.6vh}
+#r20 .sub small{display:block;font-size:max(9px,2vh);color:#9fd8ff}
+#r20 .hash{position:absolute;left:1.5vh;top:1.2vh;font-size:2.4vh;opacity:.9}
+#r20 .inv{position:absolute;right:1.4vh;top:1.2vh;font-size:max(9px,2vh);background:#ff2ad4cc;border-radius:1vh;padding:.3vh .9vh;z-index:8}
+#r20 .r20-tag{position:absolute;left:50%;top:1vh;transform:translateX(-50%);font-family:T;font-size:3.4vh;letter-spacing:.1vh;text-shadow:0 .3vh 0 #1a2a8a;white-space:nowrap}
+#r20 .r20-x{position:absolute;right:1.2vh;top:5.2vh;z-index:9;background:#0008;border:0;color:#fff;border-radius:1vh;padding:.5vh 1vh;font-size:max(11px,2.2vh)}
+#r20 .chatb{position:absolute;right:1.2vh;top:10vh;z-index:9;background:#ff2ad4;border:0;color:#fff;border-radius:50%;width:6vh;height:6vh;font-size:3vh}
+/* persona en 2D (silueta) con chapa */
+#r20 .who{position:absolute;bottom:0;width:22vh;height:46vh;transform:translateX(-50%)}
+#r20 .who .hd{position:absolute;left:50%;top:0;width:11vh;height:13vh;margin-left:-5.5vh;border-radius:45%;background:linear-gradient(#f0c39a,#d79c74)}
+#r20 .who .hd::before{content:"";position:absolute;left:-4%;right:-4%;top:-6%;height:45%;border-radius:50% 50% 30% 30%;background:var(--pelo,#3a2414)}
+#r20 .who .bd{position:absolute;left:0;right:0;top:12vh;bottom:0;border-radius:9vh 9vh 0 0;background:var(--ropa,#2d4a3a)}
+#r20 .who .chapa{position:absolute;left:58%;top:22vh;width:7vh;height:7vh;border-radius:50%;background:radial-gradient(circle at 40% 35%,#9a7bff,#5a2ad8);border:.35vh solid #c8b8ff;font-family:T;font-size:1.7vh;display:flex;align-items:center;justify-content:center;text-transform:uppercase}
+#r20 .who .chapa.tq{background:radial-gradient(circle at 40% 35%,#7ff8f0,#10b0b0);border-color:#c8fff8}
+#r20 .who .carta{position:absolute;left:8%;top:26vh;width:9vh;height:12vh;border-radius:1vh;background:linear-gradient(135deg,#ff6ad5,#6a3cff);border:.3vh solid #fff;font-family:T;font-size:1.5vh;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg)}
+/* reloj circular + barra */
+.r20-ring{position:absolute;width:13vh;height:13vh}
+.r20-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.r20-ring .n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:T;font-size:5vh;text-shadow:0 .2vh .4vh #000}
+.r20-ring circle.bk{fill:#1a3ab8;stroke:#0d1f70;stroke-width:9}
+.r20-ring circle.fg{fill:none;stroke:#3dff6a;stroke-width:9;stroke-linecap:round;transition:stroke .3s}
+.r20-ring.half circle.fg{stroke:#ff9a1a}.r20-ring.end circle.fg{stroke:#ff2a2a}
+.r20-bar{position:absolute;height:1.6vh;border-radius:1vh;background:#0006;overflow:hidden;border:.25vh solid #fff8}
+.r20-bar i{position:absolute;left:0;top:0;bottom:0;background:#3dff6a;transition:background .3s}
+.r20-bar.half i{background:#ff9a1a}.r20-bar.end i{background:#ff2a2a}
+/* píldoras */
+.r20-pill{background:linear-gradient(#9b5bff,#6a2ae0);border-radius:3vh;padding:.6vh 1.6vh;font-family:F;font-weight:700;text-align:center;box-shadow:0 .3vh 0 #3a128c;transition:transform .15s,background .2s}
+.r20-pill.cy{background:linear-gradient(#3fe0ff,#139bd8);box-shadow:0 .3vh 0 #0a5e8c;color:#fff}
+.r20-pill.hl{background:linear-gradient(#fff27a,#ffb800)!important;color:#3a1a00;transform:scale(1.12);box-shadow:0 0 2vh #ffe14a}
+.r20-pill.ok{background:linear-gradient(#5aff8a,#14b84a)!important}
+.r20-pill.ko{background:linear-gradient(#ff7a7a,#d81a1a)!important}
+.r20-pill.used{opacity:.35}
+.r20-def{position:absolute;left:18vh;right:6vh;bottom:4.5vh;min-height:7vh;display:flex;align-items:center;justify-content:center;font-size:max(12px,3.3vh);line-height:1.15;padding:1vh 2vh;text-transform:uppercase}
+/* respuesta */
+.r20-ans{position:absolute;left:50%;transform:translateX(-50%);bottom:13.5vh;display:flex;gap:1vh;align-items:center;z-index:7}
+.r20-ans input{width:34vh;font-size:max(14px,3.4vh);padding:.8vh 1.2vh;border-radius:1.2vh;border:.3vh solid #fff;background:#0a1a60;color:#fff;font-family:F;text-transform:uppercase}
+.r20-b{border:0;border-radius:1.4vh;padding:.9vh 1.6vh;font-family:T;font-size:max(12px,2.8vh);color:#fff;background:linear-gradient(#ff5ad8,#c414a8);box-shadow:0 .35vh 0 #6a0a5a;cursor:pointer}
+.r20-b.bl{background:linear-gradient(#4ab0ff,#1460d8);box-shadow:0 .35vh 0 #0a2e7a}
+.r20-b.gr{background:linear-gradient(#5aff8a,#12a84a);box-shadow:0 .35vh 0 #0a5a2a}
+.r20-b.mic{width:6.5vh;height:6.5vh;border-radius:50%;padding:0;font-size:3.2vh}
+.r20-b.mic.on{animation:r20p 1s infinite;background:linear-gradient(#ff4040,#b00000)}
+@keyframes r20p{50%{box-shadow:0 0 0 1.4vh #ff404055}}
+.r20-heard{position:absolute;left:50%;transform:translateX(-50%);bottom:22vh;font-size:2.4vh;background:#000a;border-radius:1vh;padding:.3vh 1vh;z-index:7}
+/* tarjetas */
+.r20-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:56vh;max-width:90%;background:linear-gradient(#1c3cc8ee,#120a6eee);border:.5vh solid #ff2ad4;border-radius:3vh;padding:2vh 3vh;text-align:center;box-shadow:0 0 4vh #ff2ad488;z-index:8}
+.r20-card h1{font-family:T;font-size:5vh;margin:.4vh 0 1.2vh}
+.r20-card .btns{display:flex;gap:1.5vh;justify-content:center;margin-top:1.6vh;flex-wrap:wrap}
+/* recuento */
+.r20-rec{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);display:flex;gap:3vh;z-index:8}
+.r20-rec .t{width:34vh;border-radius:3vh;padding:1.6vh;text-align:center;border:.5vh solid #fff;box-shadow:0 0 3vh #0008}
+.r20-rec .t.tq{background:linear-gradient(#3ff0e0,#0a9a9a)}.r20-rec .t.p{background:linear-gradient(#b67bff,#5a1ec8)}
+.r20-rec .t .s{font-family:T;font-size:9vh;line-height:1}
+.r20-rec .t .m{font-size:2.4vh;opacity:.9}
+.r20-rech{position:absolute;left:50%;top:13vh;transform:translateX(-50%);font-family:T;font-size:5.4vh;text-shadow:0 .4vh 0 #ff2ad4;z-index:8;white-space:nowrap}
+/* bote: cápsula navy, borde magenta neón, anillos cian detrás */
+.r20-bote{position:absolute;left:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;z-index:8;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.r20-bote.on{transform:translate(-50%,-50%) scale(1);opacity:1}
+.r20-bote .rings{position:absolute;left:50%;top:50%;width:40vh;height:40vh;margin:-20vh;border-radius:50%;background:repeating-radial-gradient(circle,#00d4ff 0 .5vh,transparent .6vh 3vh);opacity:.7;filter:drop-shadow(0 0 1vh #00d4ff);animation:r20spin 6s linear infinite}
+@keyframes r20spin{to{transform:rotate(360deg) scale(1.04)}}
+.r20-bote .cap{position:relative;padding:1.6vh 6vh;border-radius:8vh;background:linear-gradient(#2a3a80 0%,#1a2a60 48%,#0a1a40 52%,#14245a);border:.8vh solid #ff2ad4;box-shadow:0 0 2.5vh #ff2ad4,inset 0 0 2vh #0006;font-family:T;font-size:9vh;letter-spacing:.2vh;text-shadow:0 .4vh .3vh #0009;white-space:nowrap}
+.r20-bote .cap span{display:inline-block;transform:scale(0);transition:transform .3s .3s}
+.r20-bote.on .cap span{transform:scale(1)}
+.r20-bote .lb{text-align:center;font-size:2.6vh;margin-top:.8vh;text-shadow:0 .2vh .3vh #000}
+/* oportunidad */
+.r20-strip{position:absolute;left:50%;top:6vh;transform:translateX(-50%);display:flex;flex-direction:column;gap:.5vh}
+.r20-strip .r{display:flex;align-items:center;gap:1vh}
+.r20-strip .r20-dot{width:2.2vh;height:2.2vh;border-radius:50%;background:#0b2a8a;border:.25vh solid #9fd8ff}
+.r20-strip .r20-dot.ok{background:#3dff6a}.r20-strip .r20-dot.ko{background:#ff3a3a}
+.r20-strip .r20-lt{width:5vh;height:5vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe8ff,#4aa0ff 55%,#1a50c8);font-family:T;font-size:2.8vh;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.r20-strip .r20-lt.hl{transform:scale(1.25);background:radial-gradient(circle at 35% 30%,#fff7a0,#ffc400);color:#3a1a00;box-shadow:0 0 2vh #ffe14a}
+.r20-strip .r20-lt.ok{background:radial-gradient(circle at 35% 30%,#b8ffc8,#20c050)}.r20-strip .r20-lt.ko{background:radial-gradient(circle at 35% 30%,#ffb8b8,#d82020)}
+.r20-sc{position:absolute;bottom:5vh;width:9vh;height:9vh;border-radius:50%;background:radial-gradient(circle,#1bbf4a,#0a7a2a);border:.6vh solid #9affb4;font-family:T;font-size:5vh;display:flex;align-items:center;justify-content:center}
+/* equipos */
+.r20-teams{position:absolute;left:0;right:0;top:12vh;display:flex;justify-content:space-around}
+.r20-team{width:44%;display:flex;flex-direction:column;gap:1.2vh;align-items:stretch}
+.r20-team .h{font-family:T;font-size:3.6vh;text-align:center}
+.r20-team .m{font-size:max(12px,3vh);padding:1vh 1.6vh;border-radius:3vh;display:flex;justify-content:space-between;align-items:center}
+.r20-team.tq .m{background:linear-gradient(#3ff0e0,#0a9a9a)}.r20-team.p .m{background:linear-gradient(#b67bff,#5a1ec8)}
+.r20-team .m.hl{outline:.5vh solid #ffe14a;box-shadow:0 0 2.4vh #ffe14a;transform:scale(1.04)}
+.r20-money{font-family:T;color:#ffe14a}
+/* he dicho */
+.r20-names{position:absolute;right:2vh;top:6vh;display:flex;flex-direction:column;gap:.7vh;width:34vh}
+.r20-names .r20-pill{font-size:max(10px,2.5vh);padding:.45vh 1vh;text-transform:uppercase}
+/* cantando */
+.r20-songs{position:absolute;left:3vh;right:3vh;top:7vh;display:grid;grid-template-columns:repeat(3,1fr);gap:1vh}
+.r20-songs .r20-pill{font-size:max(10px,2.6vh);text-transform:uppercase}
+.r20-puls{position:absolute;bottom:18vh;width:16vh;height:16vh;border-radius:50%;border:1vh solid #fff;font-family:T;font-size:3vh;color:#fff}
+.r20-puls.p{background:radial-gradient(circle at 40% 35%,#ff8af0,#c414a8)}.r20-puls.tq{background:radial-gradient(circle at 40% 35%,#8ad8ff,#1460d8)}
+.r20-puls.lit{box-shadow:0 0 5vh 2vh #fff}
+.r20-eq{position:absolute;left:50%;bottom:36vh;transform:translateX(-50%);display:flex;gap:.6vh;align-items:flex-end;height:12vh}
+.r20-eq i{width:1.6vh;background:linear-gradient(#ff3a6a,#1a2a8a);border-radius:.4vh;height:20%;transition:height .1s}
+/* con dos palabras */
+.r20-c2list{position:absolute;left:2vh;top:5vh;display:flex;flex-direction:column;gap:.55vh;width:22vh}
+.r20-c2list .r20-pill{font-size:max(10px,2.3vh);padding:.35vh .8vh;text-transform:uppercase;min-height:2.8vh}
+.r20-c2bar{position:absolute;left:28vh;right:28vh;top:44vh;height:10vh;border-radius:5vh;background:linear-gradient(#a066ff,#5a1ec8);border:.5vh solid #e0c8ff;display:flex;align-items:center;justify-content:center;font-family:T;font-size:6vh;letter-spacing:.8vh;box-shadow:0 0 3vh #8a4aff}
+.r20-c2clue{position:absolute;left:28vh;right:28vh;top:31vh;text-align:center;font-size:max(12px,3.4vh)}
+.r20-c2clue b{background:#fff;color:#4a1ab8;border-radius:2vh;padding:.5vh 1.6vh;display:inline-block}
+.r20-box{position:absolute;right:2vh;width:22vh;border-radius:2vh;background:linear-gradient(#a066ff,#4a14b8);border:.4vh solid #e0c8ff;text-align:center;padding:.6vh}
+.r20-box .k{font-size:2.4vh}.r20-box .v{font-family:T;font-size:8vh;line-height:1}
+/* ocultas */
+.r20-grid{position:absolute;left:2.5vh;top:6vh;display:grid;grid-template-columns:repeat(4,8.6vh);gap:.9vh}
+.r20-grid .s{height:6.4vh;border-radius:1.2vh;background:linear-gradient(#c58cff,#8a3ef0);box-shadow:0 .35vh 0 #4a128c;font-family:F;font-weight:700;font-size:2.9vh;display:flex;align-items:center;justify-content:center;transition:transform .12s}
+.r20-grid .s.hl{background:linear-gradient(#fff27a,#ffb800);color:#3a1a00;transform:scale(1.15)}
+.r20-grid .s.sel{background:linear-gradient(#ff8af0,#ff2ad4)}
+.r20-grid .s.used{background:linear-gradient(#5fc07a,#2a7a44);opacity:.55}
+.r20-build{position:absolute;left:44vh;top:16vh;min-width:30vh;font-family:T;font-size:5vh;border-bottom:.5vh solid #fff;text-align:center;min-height:6vh}
+/* rueda */
+#r20 canvas.r3d{position:absolute;inset:0;width:100%;height:100%}
+.r20-wheel{position:absolute;left:50%;top:47%;width:0;height:0}
+.r20-wheel .L{position:absolute;width:5.2vh;height:5.2vh;margin:-2.6vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe8ff,#3a96ff 55%,#1450c0);border:.25vh solid #dff4ff;font-family:T;font-size:2.7vh;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.r20-wheel .L.ok{background:radial-gradient(circle at 35% 30%,#c8ffd6,#22c45a 60%,#0a8a3a)}
+.r20-wheel .L.ko{background:radial-gradient(circle at 35% 30%,#ffc8c8,#e02a2a 60%,#a00a0a)}
+.r20-wheel .L.cur{transform:scale(1.3);box-shadow:0 0 2vh #fff}
+.r20-wheel .L.hl{transform:scale(1.3);background:radial-gradient(circle at 35% 30%,#fff7a0,#ffc400);color:#3a1a00}
+.r20-live{position:absolute;right:1.5vh;top:16vh;display:flex;flex-direction:column;gap:.8vh;width:19vh;z-index:6}
+.r20-live div{border-radius:1.6vh;padding:.4vh 1vh;display:flex;justify-content:space-between;font-size:2.5vh;align-items:center;background:#0a1a60cc;border:.3vh solid #fff6}
+.r20-live b{font-family:T;font-size:3.4vh}
+.r20-live .a b{color:#5aff8a}.r20-live .f b{color:#ff6a6a}.r20-live .pe b{color:#9fd8ff}.r20-live .ti b{color:#ffe14a}
+.r20-live div.flash{animation:r20fl .4s}
+@keyframes r20fl{30%{transform:scale(1.15);background:#ffffff55}}
+.r20-ac{position:absolute;left:3vh;bottom:5vh;display:flex;align-items:center;gap:0}
+.r20-ac .bx{background:linear-gradient(#b67bff,#6a2ae0);border-radius:1.2vh 0 0 1.2vh;padding:.6vh 1.4vh;font-family:T;font-size:4vh;margin-right:-1vh}
+.r20-ac .r20-ring{position:relative;width:11vh;height:11vh}
+.r20-split{position:absolute;inset:0;display:flex;gap:1.5vh;padding:7vh 6vh 6vh;z-index:8;background:#0a0a40e6}
+.r20-split .h{flex:1;border-radius:2.4vh;border:.5vh solid #fff;position:relative;overflow:hidden}
+.r20-split .h.tq{background:radial-gradient(circle,#3ff0e0,#0a6a8a)}.r20-split .h.p{background:radial-gradient(circle,#b67bff,#3a12a0)}
+.r20-split .nm{position:absolute;top:1vh;left:0;right:0;text-align:center;font-family:T;font-size:3.8vh}
+.r20-split .nums{position:absolute;bottom:1.4vh;left:0;right:0;display:flex;justify-content:center;gap:1.6vh;font-size:2.5vh}
+.r20-split .nums b{font-family:T;font-size:5vh;display:block;text-align:center}
+.r20-split .mini{position:absolute;left:50%;top:50%;width:0;height:0}
+.r20-split .mini i{position:absolute;width:3vh;height:3vh;margin:-1.5vh;border-radius:50%;background:#3a96ff;font-style:normal;font-family:T;font-size:1.6vh;display:flex;align-items:center;justify-content:center;border:.2vh solid #fff8}
+.r20-split .mini i.ok{background:#22c45a}.r20-split .mini i.ko{background:#e02a2a}
+.r20-sum{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:T;font-size:11vh;white-space:nowrap;text-shadow:0 .6vh 0 #ff2ad4,0 0 3vh #00d4ff;z-index:8}
+.r20-sobres{display:flex;gap:4vh;justify-content:center}
+.r20-sobre{width:24vh;height:16vh;border-radius:1.4vh;background:linear-gradient(135deg,#fff,#dfe8ff);color:#3a1ab8;font-family:T;font-size:6vh;border:.6vh solid #ff2ad4;position:relative;cursor:pointer}
+.r20-sobre::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(to bottom right,transparent 49%,#c8d4ff 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49%,#c8d4ff 50%) right/50% 100% no-repeat}
+.r20-sobre.hl{transform:scale(1.1);box-shadow:0 0 4vh #ffe14a}
+/* chat */
+.r20-chat{position:absolute;right:1vh;top:17vh;bottom:2vh;width:44vh;background:#0a0a40f0;border:.4vh solid #ff2ad4;border-radius:2vh;display:flex;flex-direction:column;z-index:10}
+.r20-chat .msgs{flex:1;overflow:auto;padding:1vh;display:flex;flex-direction:column;gap:.8vh;font-size:max(11px,2.4vh)}
+.r20-chat .m{background:#1c3cc8;border-radius:1.4vh;padding:.6vh 1vh}.r20-chat .m.me{background:#7a3cff;align-self:flex-end}
+.r20-chat .m b{color:#ffe14a}
+.r20-chat form{display:flex;gap:.6vh;padding:.8vh}.r20-chat input{flex:1;font-size:max(12px,2.6vh);border-radius:1vh;border:0;padding:.6vh}
+.r20-toast{position:absolute;left:50%;top:22vh;transform:translateX(-50%);background:#ff2ad4;border-radius:2vh;padding:.6vh 1.6vh;font-size:max(11px,2.6vh);z-index:11;animation:r20t 2.4s forwards;white-space:nowrap}
+@keyframes r20t{0%{opacity:0;transform:translate(-50%,-1vh)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.r20-fps{position:absolute;left:1vh;bottom:1vh;font-size:10px;opacity:.6;z-index:12}
+.r20-pcol{position:absolute;top:14vh;bottom:22vh;width:3vh;border-radius:2vh;border:.4vh solid #fff8;background:#0006}
+.r20-pcol.p{left:4vh}.r20-pcol.t{right:4vh}
+.r20-pcol.lit.p{background:linear-gradient(#ff9af8,#b02ae0);box-shadow:0 0 4vh #d04aff}.r20-pcol.lit.t{background:linear-gradient(#9afff8,#14c8c0);box-shadow:0 0 4vh #3ff0e0}
+.r20-ring.multi circle.fg{stroke:#ff2ad4}.r20-ring.multi.half circle.fg{stroke:#ffb800}.r20-ring.multi.end circle.fg{stroke:#ff2a2a}
+.r20-ring.multi{filter:drop-shadow(0 0 1vh #00d4ff)}
+.r20-situ{position:absolute;left:50%;bottom:1vh;transform:translateX(-50%);background:linear-gradient(#a066ff,#5a1ec8);border:.4vh solid #fff;border-radius:3vh;padding:.6vh 2.4vh;font-family:T;font-size:3.2vh;white-space:nowrap}
+.r20-situ b{color:#ffe14a;font-size:4vh}
+.r20-seglbl{position:absolute;left:3vh;bottom:1vh;font-size:2.3vh;background:#000a;border-radius:1vh;padding:.2vh 1vh;z-index:6}
+.r20-names .r20-pill.cy{background:linear-gradient(#5ff0f0,#10b8c0);box-shadow:0 .3vh 0 #0a6a7a}
+.r20-def.cy{background:linear-gradient(#3fe0e8,#0aa0b0);box-shadow:0 .4vh 0 #0a5a6a;color:#fff;font-weight:700}
+.r20-grid .s{background:linear-gradient(#5adf6a,#1f9a3a);box-shadow:0 .35vh 0 #0a5a1a}
+.r20-grid .s.used{background:linear-gradient(#bffaf6,#7fe0e0);color:#0a5a6a;opacity:1}
+.r20-bote .cap{font-size:13vh;padding:2vh 8vh}
+.r20-bote .rings{width:62vh;height:62vh;margin:-31vh}
+.r20-names .r20-pill.cy{background:linear-gradient(#2f9a6a,#1a6a4a);box-shadow:0 .3vh 0 #0a3a2a;color:#d8fff0;opacity:.8}
+.r20-names .r20-pill.cy.ok{background:linear-gradient(#7ffff8,#14e0e0)!important;color:#003a40;opacity:1;box-shadow:0 0 2vh #5ff8f0}
+.r20-names .r20-pill.cy.hl{opacity:1}
+.r20-def.cy.ok{background:linear-gradient(#6aff8a,#18b84a)!important}
+.r20-ring.yg circle.fg{stroke:#c8ff3a}
+.r20-led{position:absolute;left:0;right:0;top:4.6vh;height:7vh;display:flex;align-items:center;justify-content:center;font-family:T;font-size:4.4vh;letter-spacing:.6vh;color:#fff;background:linear-gradient(90deg,#1a0a6e,#3a2aff,#1a0a6e);text-shadow:0 0 1.4vh #9fd8ff;opacity:.85}
+.r20-pcol{background:linear-gradient(#9a9aa8,#5a5a68)}
+.r20-ring.multi circle.fg{stroke:#3dff6a}.r20-ring.multi.half circle.fg{stroke:#ff9a1a}.r20-ring.multi.end circle.fg{stroke:#ff2a2a}
+.r20-ring.multi circle.bk{stroke:#ff2a2a55}
+.r20-split .h .who{transform:translateX(-50%) scale(.8);transform-origin:bottom center}
+.r20-split .mini{top:46%!important}
+.r20-split .mini i.cur{width:5vh;height:5vh;margin:-2.5vh;background:#ffc400;color:#3a1a00;font-size:2.6vh;z-index:2}
+.r20-split .hb{position:absolute;left:1.4vh;bottom:1.4vh;display:flex;align-items:center}
+.r20-split .hb .bx{background:linear-gradient(#b67bff,#6a2ae0);border-radius:1vh 0 0 1vh;padding:.4vh 1.2vh;font-family:T;font-size:3.4vh;margin-right:-.8vh}
+.r20-split .h.tq .hb .bx{background:linear-gradient(#3ff0e0,#0a9a9a)}
+.r20-split .hb .r20-ring{position:relative;width:8vh;height:8vh;left:0;bottom:0}
+.r20-split .hb .r20-ring .n{font-size:3.2vh}
+.r20-lect{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:30vh;height:16vh;background:linear-gradient(#5a2ad8,#2a0a8a);border-radius:2vh 2vh 0 0;border:.4vh solid #c8a8ff;font-family:T;font-size:2.6vh;display:flex;align-items:center;justify-content:center;z-index:3}
+.r20-arc{position:absolute;left:50%;top:44%;width:0;height:0}
+.r20-arc i{position:absolute;width:6vh;height:6vh;margin:-3vh;border-radius:50%;font-style:normal;font-family:T;font-size:3vh;display:flex;align-items:center;justify-content:center;border:.3vh solid #fff8}
+.r20-backdrop{position:absolute;left:50%;top:12vh;transform:translateX(-50%);font-family:T;font-size:9vh;line-height:.9;text-align:center;color:#fff;text-shadow:0 .6vh 0 #3a1ab8,0 0 3vh #9fd8ff;opacity:.9}
+.r20-ring.sphere circle.bk{fill:url(#r20gl);stroke:#0a2a8a}
+.r20-ring .tick{position:absolute;left:50%;top:50%;width:.9vh;height:2.6vh;margin:-1.3vh -.45vh;background:#ff2a2a;border-radius:.4vh;box-shadow:0 0 .8vh #ff2a2a}
+.r20-bote.low .cap{font-size:9vh;padding:1.2vh 6vh;border:.8vh solid #a066ff;box-shadow:0 0 0 .5vh #3ff0e0,0 0 3vh #3ff0e0}
+.r20-wide{position:absolute;inset:0;z-index:8;background:radial-gradient(ellipse at 50% 30%,#2a3aaa,#0a0640 70%)}
+body.r20on #acbar,body.r20on #ver,body.r20on .acluces{display:none!important}
+.r20-split .mini i{width:4vh;height:4vh;margin:-2vh;font-size:2.1vh}
+.r20-split .mini{top:64%!important}
+.r20-situ{bottom:10vh!important}
+.r20-wide .mini{position:absolute;width:0;height:0}
+.r20-wide .mini i{position:absolute;width:4.4vh;height:4.4vh;margin:-2.2vh;border-radius:50%;background:#3a96ff;font-style:normal;font-family:T;font-size:2.2vh;display:flex;align-items:center;justify-content:center;border:.2vh solid #fff8;color:#fff}
+.r20-wide .mini i.ok{background:#22c45a}.r20-wide .mini i.ko{background:#e02a2a}
+/* ===== 2.0 · recuento de marcadores (ref Iker 684497…) ===== */
+.r20-mc{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);display:flex;gap:2.2vh;animation:r20mcIn .35s ease-out}
+.r20-mc .pq{width:24vh;height:20vh;border-radius:4.2vh;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 1vh 3vh #0008,inset 0 .6vh 1vh #ffffff70,inset 0 -1.2vh 2vh #0005}
+.r20-mc .pq::before{content:'';position:absolute;left:8%;right:8%;top:5%;height:38%;border-radius:3vh 3vh 50% 50%;background:linear-gradient(#ffffff80,#fff0)}
+.r20-mc .pq.p{background:radial-gradient(circle at 50% 35%,#e05cff,#9a1ed0 55%,#5a0a8a);border:.45vh solid #f3b8ff}
+.r20-mc .pq.t{background:radial-gradient(circle at 50% 35%,#5ff8f0,#10b8c8 55%,#06707e);border:.45vh solid #b8fff8}
+.r20-mc .bola{width:14vh;height:14vh;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;border:.7vh solid #ffffffb0;box-shadow:0 0 2vh #fff6,inset 0 -1vh 2vh #0006,inset 0 1vh 1.5vh #fff8}
+.r20-mc .pq.p .bola{background:radial-gradient(circle at 40% 30%,#f0a0ff,#a020d8 60%,#62109a)}
+.r20-mc .pq.t .bola{background:radial-gradient(circle at 40% 30%,#a0fff8,#18c0d0 60%,#0a7080)}
+.r20-mc .bola span{font-family:T;font-size:7.4vh;color:#fff;text-shadow:0 .4vh .6vh #0008}
+.r20-mc .pq.fin{animation:r20mcPop .4s ease-out}
+@keyframes r20mcIn{from{transform:translate(-50%,40vh)}to{transform:translate(-50%,0)}}
+@keyframes r20mcPop{50%{transform:scale(1.08)}}
+.r20-bc{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:15vh;height:15vh;border-radius:50%;display:flex;align-items:center;justify-content:center;border:.6vh solid #f3c8ff;background:radial-gradient(circle at 40% 30%,#e8a0ff,#8a1ad0 60%,#4a0a80);box-shadow:0 0 4vh #c04aff,inset 0 -1vh 2vh #0007}
+.r20-bc.t{border-color:#b8fff8;background:radial-gradient(circle at 40% 30%,#a0fff8,#14b8c8 60%,#06606e);box-shadow:0 0 4vh #2ff0f0}
+.r20-bc span{font-family:T;font-size:7.5vh;color:#fff;text-shadow:0 .4vh .6vh #0008}
+/* ===== 2.0 · Con dos palabras (refs 2f3b…, a338…) ===== */
+.r20-c2list{left:1.6vh;top:3vh;width:27vh;gap:.6vh}
+.r20-c2list .r20-pill{font-size:max(10px,2.5vh);padding:.45vh 1vh;min-height:3vh;background:linear-gradient(#a860ff,#6a22d8);border:.25vh solid #d8b8ff;box-shadow:0 .3vh 0 #3a0e8c;letter-spacing:.1vh}
+.r20-c2list .r20-pill.hl{transform:scale(1.06);background:linear-gradient(#ffe36a,#e8a800)!important;color:#3a1a00;border-color:#fff3b0}
+.r20-c2list .r20-pill.ok{background:linear-gradient(#a860ff,#6a22d8)!important;opacity:.55}
+.r20-c2list .r20-pill.used,.r20-c2list .r20-pill.ko{opacity:.35}
+.r20-c2bar{left:16vh;right:38vh;top:auto;bottom:3vh;height:9vh;border-radius:2.2vh;background:linear-gradient(#a660ff,#5a18c8);border:.4vh solid #e0c8ff;font-size:5.6vh;letter-spacing:.5vh;box-shadow:0 0 2vh #8a4aff99}
+.r20-c2clue{left:32vh;right:32vh;top:auto;bottom:15vh}
+.r20-box{width:16vh;top:auto!important;bottom:3vh;border-radius:1.6vh;padding:.3vh .4vh;background:linear-gradient(#a660ff,#4a14b8);border:.35vh solid #e0c8ff}
+.r20-box.a{right:19.5vh}.r20-box.c{right:2vh}
+.r20-box .k{font-size:max(9px,1.9vh);font-family:T;letter-spacing:.1vh}.r20-box .v{font-size:6vh}
+/* ===== 2.0 · He dicho (refs d414…, 55d0…): pastillas turquesa; usadas/acertadas se apagan ===== */
+.r20-names .r20-pill.cy{background:linear-gradient(#4ff0e8,#10b0c0)!important;box-shadow:0 .3vh 0 #0a6a7a;color:#fff;opacity:1;font-family:T;letter-spacing:.05vh}
+.r20-names .r20-pill.cy.ok,.r20-names .r20-pill.cy.used{background:linear-gradient(#6a8a90,#3a5a60)!important;color:#c8d8da;opacity:.55;box-shadow:none}
+.r20-names .r20-pill.cy.hl{background:linear-gradient(#fff27a,#ffb800)!important;color:#3a1a00}
+.r20-names .r20-pill.cy.ko{background:linear-gradient(#ff7a7a,#d81a1a)!important}
+.r20-pleno{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-family:T;font-size:12vh;color:#fff;padding:1vh 6vh;border-radius:8vh;background:linear-gradient(#ffd23a,#ff8a00);border:.6vh solid #fff6b0;box-shadow:0 0 6vh #ffcc33;text-shadow:0 .5vh 0 #a04a00;animation:r20mcPop .5s ease-out 3;z-index:20}
+.r20-names{top:17vh}
+.r20-c2list{top:8vh}
+/* 2.0 · plató 3D (plato20.js) detrás de los grafismos */
+#r20 canvas.p20{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+#r20.p3d .bg{display:none}
+#r20.p3d .bubbles{display:none}
+/* ===== 2.0 · rosco gráfico (refs Iker 0c706aaf…, 24c8…, 2866…): bolas verdes brillantes, letra blanca con borde oscuro; fallo rojo; pendiente/pasada azul ===== */
+.r20-rosco{position:absolute;left:50%;top:47%;width:0;height:0;z-index:3;pointer-events:none}
+.r20-rosco .b{position:absolute;left:0;top:0;width:6.4vh;height:6.4vh;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 38% 30%,#f2fff0 0,#7dff8a 22%,#18c23a 60%,#0a6a1e 100%);border:.3vh solid #06380f;box-shadow:0 .3vh .8vh #0008,inset 0 -.6vh 1vh #0004;transition:width .25s,height .25s,box-shadow .25s}
+.r20-rosco .b span{font-family:T,'Arial Rounded MT Bold',Arial;font-weight:900;font-size:3.8vh;color:#fff;-webkit-text-stroke:.25vh #0a2a14;paint-order:stroke fill;text-shadow:0 .2vh .2vh #0006}
+.r20-rosco .b.ko{background:radial-gradient(circle at 38% 30%,#fff0f0 0,#ff8a8a 22%,#e01a1a 60%,#6a0808 100%);border-color:#3a0606}
+.r20-rosco .b{background:radial-gradient(circle at 38% 30%,#f0f8ff 0,#8ac8ff 22%,#1a6ae0 60%,#0a2a7a 100%);border-color:#061a4a}
+.r20-rosco .b.ok{background:radial-gradient(circle at 38% 30%,#f2fff0 0,#7dff8a 22%,#18c23a 60%,#0a6a1e 100%);border-color:#06380f}
+.r20-rosco .b.cur{width:8.6vh;height:8.6vh;box-shadow:0 0 2.4vh 1vh #fff9,0 0 4vh #7dff8a;z-index:2}
+.r20-rosco .b.cur span{font-size:5vh}
+/* aciertos (pastilla a la izquierda, color del equipo) + bola de segundos (esfera azul clara, aro translúcido, arco rojo de tiempo gastado) */
+.r20-ac{left:2.5vh;bottom:3vh}
+.r20-ac .bx{background:linear-gradient(#d9a8ff,#8a3ae8 60%,#5a14b8);border:.35vh solid #f0dcff;border-radius:2.2vh 0 0 2.2vh;padding:.4vh 2.6vh .4vh 1.8vh;margin-right:-2vh;box-shadow:0 .4vh 1vh #0007,inset 0 .5vh .6vh #fff6;text-align:center;min-width:7vh}
+.r20-ac.t .bx{background:linear-gradient(#9ffff0,#18c8b0 60%,#0a7a6a);border-color:#d8fff8}
+.r20-ac .bx small{display:none!important}
+.r20-ac .r20-ring{width:13vh;height:13vh;filter:drop-shadow(0 .4vh .8vh #0008)}
+.r20-ring.sphere circle.bk{fill:url(#r20gl);stroke:#ffffff55;stroke-width:8}
+.r20-ring.sphere circle.fg{stroke:#ff2a2a;stroke-width:8}
+.r20-ring.sphere .n{color:#fff;font-size:5.4vh;text-shadow:0 .3vh .5vh #0a3a8a}
+.r20-ring.sphere .tick{display:none}
+/* composición limpia en La Rueda: un solo grafismo por plano */
+#r20 .r20-live,#r20 .r20-seglbl{display:none}
+#r20 .r20-rosco .b.ko{background:radial-gradient(circle at 38% 30%,#fff0f0 0,#ff8a8a 22%,#e01a1a 60%,#6a0808 100%);border-color:#3a0606}
+#r20 .r20-rosco .b.ok{background:radial-gradient(circle at 38% 30%,#f2fff0 0,#7dff8a 22%,#18c23a 60%,#0a6a1e 100%);border-color:#06380f}
+/* subtítulos arriba cuando abajo hay barra de definición/frase (no se pisan) */
+#r20:has(.r20-def) .sub,#r20:has(.r20-c2bar) .sub,#r20:has(.r20-mc) .sub{bottom:auto;top:8.5vh;max-width:56vw}
+#r20 .r20-split.p3d .h{background:transparent!important;box-shadow:none}
+#r20 .r20-split.p3d .h .mini{transform:scale(1.25)}
+#r20 .r20-card.r20-explica{top:auto;bottom:13vh;transform:translateX(-50%);max-width:60vw;padding:1vh 2vh}
+#r20 .r20-grid{transform:scale(1.35);transform-origin:top right}
+/* ===== 2.0 · Palabras ocultas (ref Iker c3aeab66…): 4×4 arriba-izquierda, sílabas moradas/magenta, usadas verde oscuro apagado; barra morada abajo con pista a dos líneas y reloj ROJO a la izquierda ===== */
+#r20 .r20-grid.r20-ocgrid{left:2.5vh;right:auto;top:8.5vh;transform:none;grid-template-columns:repeat(4,10.5vh);gap:.8vh}
+#r20 .r20-ocgrid .s{height:7vh;border-radius:1.8vh;display:flex;align-items:center;justify-content:center;font-family:T;font-size:3.6vh;color:#fff;text-transform:uppercase;background:linear-gradient(#e070ff,#a426d8 55%,#6a0a9a);border:.3vh solid #f6c8ff;box-shadow:0 .35vh 0 #3a0660,inset 0 .5vh .6vh #fff5;cursor:pointer}
+#r20 .r20-ocgrid .s.used{background:linear-gradient(#2a7a6a,#145a4a);border-color:#3a8a7a;color:#9fd0c4;opacity:.6;box-shadow:none}
+#r20 .r20-ocgrid .s.sel{background:linear-gradient(#fff27a,#ffb800);color:#3a1a00}
+#r20 .r20-ocgrid .s.hl{background:linear-gradient(#fff27a,#ffb800);color:#3a1a00;transform:scale(1.1)}
+#r20 .r20-def.r20-ocbar{left:9vh;right:3vh;bottom:2.5vh;min-height:9.5vh;padding:.8vh 3vh .8vh 6vh;border-radius:2.4vh;background:linear-gradient(#a660ff,#5a18c8);border:.4vh solid #e0c8ff;color:#fff;font-family:T;font-size:max(12px,3.1vh);line-height:1.15;box-shadow:0 0 2vh #8a4aff88}
+#r20 .r20-ring.rojo circle.fg,#r20 .r20-ring.rojo.half circle.fg{stroke:#ff2a2a}
+#r20 .r20-ring.rojo circle.bk{fill:#b81a1a;stroke:#5a0808}
+#r20 .r20-ring.rojo{z-index:2}
+#r20 .r20-ocbuild{position:absolute;left:50%;transform:translateX(-50%);bottom:14vh;font-family:T;font-size:4vh;letter-spacing:.4vh;color:#fff;text-shadow:0 .3vh .5vh #000}
+#r20 .r20-ocbuild{top:auto;min-width:0;border:0;min-height:0}
+
+#r20 .r20-split.p3d{background:transparent!important}
+#r20 .r20-wide.p3dw{background:transparent!important}
+
+/* 2.0b · ref 2866b0e6: todas VERDES al empezar; azul = pasada/pendiente; rojo = fallo */
+#r20 .r20-rosco .b{background:radial-gradient(circle at 38% 30%,#f2fff0 0,#7dff8a 22%,#18c23a 60%,#0a6a1e 100%);border-color:#06380f}
+#r20 .r20-rosco .b.pas{background:radial-gradient(circle at 38% 30%,#f0f8ff 0,#8ac8ff 22%,#1a6ae0 60%,#0a2a7a 100%);border-color:#061a4a}
+#r20 .r20-rosco .b.ok{background:radial-gradient(circle at 38% 30%,#ffffff 0,#b4ffb0 20%,#2ee04a 55%,#0a7a20 100%);border-color:#fff;box-shadow:0 0 1.4vh #8dff9a}
+#r20 .r20-rosco .b.ko{background:radial-gradient(circle at 38% 30%,#fff0f0 0,#ff8a8a 22%,#e01a1a 60%,#6a0808 100%);border-color:#3a0606}
+#r20 .r20-split .mini i,#r20 .r20-wide .mini i{background:#22c45a}
+#r20 .r20-split .mini i.pasa,#r20 .r20-wide .mini i.pasa{background:#3a96ff}
+#r20 .r20-split .mini i.ko,#r20 .r20-wide .mini i.ko{background:#e02a2a}
+#r20 .r20-split .mini i.ok,#r20 .r20-wide .mini i.ok{background:#3cff6a;box-shadow:0 0 .8vh #bfffcf}
+/* 2.0b · cabecera de La Rueda: «LA RUEDA» cruzando la pantalla como en la tele */
+.cab20-rueda{position:fixed;inset:0;z-index:8999;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:T,'Arial Black',Arial;color:#fff;text-shadow:0 .6vh 0 #1a2a8a,0 0 3vh #7fd8ff;animation:cr20 2.6s ease-out forwards}
+.cab20-rueda b{font-size:9vh;line-height:1}.cab20-rueda i{font-style:normal;font-size:22vh;line-height:.9;letter-spacing:-.5vh}
+@keyframes cr20{0%{transform:translateX(70vw) scale(1.6);opacity:0}25%{transform:translateX(0) scale(1);opacity:1}80%{transform:translateX(-4vw) scale(1.04);opacity:1}100%{transform:translateX(-90vw) scale(1.5);opacity:0}}
+.cab20-rueda.letras{animation:none;opacity:.0}
+
+/* 2.0b · Palabras ocultas, variante EQUIPO VERDE (ref Iker 9b859df2…): fichas, barra y bola de segundos en verde */
+#r20 .octeam-t .r20-ocgrid .s{background:linear-gradient(#8ff4f0,#1ab8c4 55%,#0a6a7a);border-color:#c8fffa}
+#r20 .octeam-t .r20-ocgrid .s.used{background:linear-gradient(#1a4a3a,#0e3428);border-color:#2a6a52;color:#8ac8b0;opacity:.55}
+#r20 .octeam-t .r20-def.r20-ocbar{background:linear-gradient(#3ed8e0,#0f8a9a);border-color:#c8fffa}
+#r20 .r20-ring.verde circle.fg,#r20 .r20-ring.verde.half circle.fg{stroke:#3aff7a}
+#r20 .r20-ring.verde circle.bk{fill:#14a040;stroke:#064a1a}
+
+/* 2.0b · ref 17/11: en el acierto la sílaba elegida y la barra se ponen VERDE intenso ~1 s; las usadas quedan verde grisáceo apagado */
+#r20 .r20-ocgrid .s.used{background:linear-gradient(#6a8a78,#4a6a58)!important;border-color:#7a9a88!important;color:#cfe0d6!important;opacity:.7}
+#r20 .r20-ocgrid .s.hit{background:linear-gradient(#b8ffb0,#3cf03a 55%,#16a01a)!important;border-color:#eaffea!important;color:#fff!important;opacity:1}
+#r20 .r20-ocbar.hit{background:linear-gradient(#7dff70,#22c81e)!important;border-color:#eaffea!important}
+/* 2.0 pre2 · rótulo de casting copiado de los fotogramas del vídeo de Iker (rueda_faltan_cosas.mp4, ~0:54) */
+#r20 .r20-casting{position:absolute;left:18%;right:18%;bottom:8.5%;height:16.5%;z-index:9;font-family:F,'Arial Narrow',Arial,sans-serif;font-weight:800;color:#fff;animation:r20cast .45s cubic-bezier(.2,1.3,.4,1) both}
+#r20 .r20-casting .tab{position:absolute;left:18%;right:18%;top:-26%;height:42%;border-radius:1.4vh;background:linear-gradient(#5fd2ec,#38b4d6);border:.35vh solid #8fe6fa;box-shadow:0 .4vh 1vh #0006;display:flex;align-items:center;justify-content:center;font-size:2.9vh;letter-spacing:.02em;text-shadow:0 .2vh .3vh #0a4a60;z-index:2;transform:scaleX(.98)}
+#r20 .r20-casting .bar{position:absolute;inset:0;border-radius:1.6vh 1.6vh 0 0;background:linear-gradient(#36acc6,#2a9eb8 60%,#3a9aa6);display:flex;align-items:center;gap:1.6vh;padding:3.2vh 2vh 0 4%;box-shadow:0 .5vh 1.2vh #0008}
+#r20 .r20-casting .l1,#r20 .r20-casting .l2{font-size:2vh;letter-spacing:.01em;opacity:.95}
+#r20 .r20-casting .tel{font-size:4.6vh;letter-spacing:.03em;margin-right:auto}
+#r20 .r20-casting .qr{width:10.5vh;height:10.5vh;background:#fff;padding:.5vh;border-radius:.4vh;display:block;margin-top:-1vh}
+#r20 .r20-casting .qr canvas{width:100%;height:100%;image-rendering:pixelated}
+@keyframes r20cast{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+/* paso 7: fondo turquesa / morado con letras gigantes detrás de cada finalista */
+#r20 .r20-finbg{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:.9}
+#r20 .r20-finbg.tq{background:radial-gradient(ellipse 28% 60% at 50% 55%,transparent 60%,#18c8d0cc 100%)}
+#r20 .r20-finbg.mo{background:radial-gradient(ellipse 28% 60% at 50% 55%,transparent 60%,#b03af0cc 100%)}
+#r20 .r20-finbg b{position:absolute;font-family:T,F,sans-serif;font-size:30vh;color:#ffffff70;top:6%}
+#r20 .r20-finbg b:nth-child(1){left:4%}#r20 .r20-finbg b:nth-child(2){right:6%;top:30%}#r20 .r20-finbg b:nth-child(3){left:12%;top:52%;font-size:20vh}#r20 .r20-finbg b:nth-child(4){right:20%;top:-4%;font-size:18vh}
+/* 2.0 pre2 · Modo Presentador (beta), ligero: sólo DOM sobre el plató 3D */
+#r20 .r20-pres .pan{position:absolute;right:1.5vh;top:9vh;width:34vh;z-index:12;background:#0a1450d9;border:.25vh solid #5fd2ec;border-radius:1.6vh;padding:1.2vh;display:flex;flex-direction:column;gap:.8vh;font-family:F,sans-serif}
+#r20 .r20-pres input,#r20 .r20-pres select{font:inherit;font-size:2vh;padding:.8vh;border-radius:.8vh;border:0}
+#r20 .r20-pres .row{display:flex;gap:.6vh}#r20 .r20-pres button{flex:1;font:inherit;font-weight:800;font-size:1.9vh;padding:1vh .4vh;border:0;border-radius:1vh;background:#3a4ad8;color:#fff}
+#r20 .r20-pres .c.ok{background:#22c84a}#r20 .r20-pres .c.ko{background:#e0284a}#r20 .r20-pres .c.ru{background:#18b8d0}#r20 .r20-pres .c.pu{background:#b03af0}#r20 .r20-pres .c.si{background:#f0a020}
+#r20 .r20-pres .sc{position:absolute;left:2vh;bottom:2.5vh;display:flex;gap:1vh;z-index:12}
+#r20 .r20-pres .sc span{padding:.8vh 2vh;border-radius:3vh;font-family:F;font-weight:800;font-size:2.6vh;color:#fff;background:linear-gradient(#c58cff,#7a2ae0);box-shadow:0 .3vh 0 #3a128c}
+#r20 .r20-pres .sc span.tq{background:linear-gradient(#7ff4f0,#18a8b8);box-shadow:0 .3vh 0 #0a5a6a}#r20 .r20-pres .sc span.t{outline:.4vh solid #fff}
+#r20 .r20-pres .bur{position:absolute;left:30%;top:18%;max-width:34%;z-index:11;font-family:F;font-weight:800;font-size:3.4vh;color:#fff;padding:1.4vh 2.4vh;border-radius:3vh;display:none}
+#r20 .r20-pres .bur.mo,#r20 .r20-pres .bur.tq{display:block}#r20 .r20-pres .bur.mo{background:#8a2ae0e6}#r20 .r20-pres .bur.tq{background:#18a8b8e6}
+#r20 .r20-pub{position:absolute;inset:0;z-index:20;background:radial-gradient(circle,#2a2a8a,#08082a);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:F;text-align:center}
+#r20 .r20-pub b{font-size:8vh;letter-spacing:.1em}#r20 .r20-pub p{font-size:3.4vh;max-width:70%}
+/* 2.0 pre2 · Mejores momentos */
+.r20-mm{background:radial-gradient(circle at 50% 30%,#2a4ad8,#0a0a3a);color:#fff;font-family:F,sans-serif;padding:3vh 4vh;overflow:auto}
+.r20-mm h2{margin:0 0 2vh;font-size:4.5vh}.r20-mm .g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vh}
+.r20-mm .g button{text-align:left;background:linear-gradient(#5a3ae0,#2a1a90);border:.3vh solid #8fe6fa;border-radius:1.6vh;color:#fff;padding:1.6vh;font:inherit}
+.r20-mm .g b{display:block;font-size:2.8vh;margin-bottom:.6vh}.r20-mm .g small{font-size:1.9vh;opacity:.9}
+.r20-mm .x{margin-top:2vh;font:inherit;font-size:2.4vh;padding:1vh 3vh;border-radius:1vh;border:0}
+.r20-mmplay{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:100000}
+.r20-mmplay video{max-width:100%;max-height:100%}.r20-mmplay .cap{position:absolute;left:3%;right:3%;bottom:3%;background:#0a1450d9;border-radius:1.4vh;padding:1.2vh 2vh;font-size:2.4vh}
+.r20-mmplay button{position:absolute;top:2vh;right:2vh;font-size:3vh;border:0;border-radius:1vh;padding:.6vh 1.6vh}
+/* 2.0 pre2 · secuencias cinematográficas: fuera botones del juego */
+body.r20cine #r20x,body.r20cine #r20chat,body.r20cine .actop .acbtns,body.r20cine #r20 .inv,body.r20cine .r20-ans,body.r20cine #ui .b.skip{opacity:0!important;pointer-events:none!important;transition:opacity .2s}
+#r20 canvas.r20-puerta{position:absolute;inset:0;width:100%;height:100%;z-index:5;display:block}
+/* golpe de focos sobre los finalistas (85,3 s del vídeo real) */
+.r20-focos{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.r20-focos i{position:absolute;top:-10%;width:22%;height:120%;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.05) 85%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);mix-blend-mode:screen;filter:blur(6px);opacity:0;animation:r20foco 2.6s ease-out forwards}
+.r20-focos i:nth-child(1){left:24%}.r20-focos i:nth-child(2){right:24%;animation-delay:.15s}
+@keyframes r20foco{0%{opacity:0}8%{opacity:1}70%{opacity:.85}100%{opacity:.35}}
+.r20-promo video{width:100%;height:100%;object-fit:contain;background:#000}.r20-promo .pubtag{position:absolute;left:2vh;top:2vh;background:#e8284a;color:#fff;font:900 2.4vh F,sans-serif;padding:.5vh 1.4vh;border-radius:.8vh}
+.r20-promo button{position:absolute;right:2vh;bottom:3vh;top:auto;font:800 2.6vh F,sans-serif;border:0;border-radius:1vh;padding:1vh 2vh;background:#fff}
+.r20-mm>button.x{position:static!important;display:inline-block}
+/* pre5: promos siempre enteras (letterbox/pillarbox), en horizontal y en vertical, también en pantalla completa */
+.r20-promo{display:flex!important;align-items:center;justify-content:center;background:#000!important;width:100vw;height:100vh;height:100dvh}
+.r20-promo:fullscreen{width:100%;height:100%}
+.r20-promo video{position:absolute;left:0;top:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center;background:#000;transform:none!important}
+/* 2.0 final · Modo Presentador por voz */
+.r20-pres2 .mic{position:absolute;left:2vh;top:6vh;display:flex;align-items:center;gap:1vh;background:#000a;color:#fff;padding:.8vh 1.6vh;border-radius:3vh;font:900 2vh F,sans-serif;z-index:12}
+.r20-pres2 .mic i{width:2vh;height:2vh;border-radius:50%;background:#666}.r20-pres2 .mic.on i{background:#ff2a4a;box-shadow:0 0 1.5vh #ff2a4a;animation:r20mic 1s infinite}.r20-pres2 .mic.off span:after{content:' · sin micro'}
+@keyframes r20mic{50%{opacity:.35}}
+.r20-pres2 .sc{position:absolute;top:6vh;left:50%;transform:translateX(-50%);display:flex;gap:2vh;z-index:12}.r20-pres2 .sc span{font:900 3vh F,sans-serif;color:#fff;padding:.8vh 2.4vh;border-radius:3vh;border:.4vh solid #fff}
+.r20-pres2 .sc .mo{background:linear-gradient(#b05cff,#6a1ad8)}.r20-pres2 .sc .tq{background:linear-gradient(#5ef0ff,#16a8c8)}.r20-pres2 .sc .t{box-shadow:0 0 2vh #fff}
+.r20-pres2 .bur{position:absolute;left:50%;bottom:22vh;transform:translateX(-50%);font:900 4vh F,sans-serif;color:#fff;padding:1vh 3vh;border-radius:2vh;z-index:12;max-width:80vw;text-align:center}.r20-pres2 .bur:empty{display:none}
+.r20-pres2 .bur.mo{background:#6a1ad8e6}.r20-pres2 .bur.tq{background:#16a8c8e6}
+.r20-pres2 .fb{position:absolute;right:2vh;bottom:2vh;z-index:13;color:#fff;font:800 2vh F,sans-serif}.r20-pres2 .fb summary{cursor:pointer;font-size:3vh;list-style:none;opacity:.55;text-align:right}
+.r20-pres2 .fb .pan{background:#0a1450e6;border-radius:1.5vh;padding:1.2vh;display:flex;flex-direction:column;gap:.8vh}.r20-pres2 .fb .row{display:flex;gap:.8vh}.r20-pres2 .fb button,.r20-pres2 .fb input{font:800 2vh F,sans-serif;border-radius:1vh;border:0;padding:.8vh 1.2vh}
+.r20-fin2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#3a1aa8cc,#06062acc);color:#fff;font-family:F,sans-serif;z-index:14;text-align:center}.r20-fin2 h1{font-size:9vh;margin:0}.r20-fin2 p{font-size:3.4vh}
+/* ===== 2.1 · GRAFISMO COPIADO DE LA EMISIÓN REAL (fotogramas de Iker #RuedaLaLetra33 y programa del 18-11) =====
+   Sin títulos ni cintas en pantalla durante las pruebas: solo plano del plató + rótulos (lista de pastillas a un lado, barra inferior con reloj, apuesta/conseguido, rejilla 4x4). */
+.r20-tag,.r20-led,.r20-eq,.r20-pcol{display:none!important}
+.r20 .r20-pill,.r20-pill{border-radius:.8vh!important;font-family:F!important;font-weight:700!important;letter-spacing:.05vh!important;color:#fff!important;text-shadow:0 .15vh .3vh #2a0a5a!important;
+ background:linear-gradient(#d3a8ff 0%,#a45cf6 45%,#8a3ee8 100%)!important;border:.2vh solid #f0dcff!important;box-shadow:0 0 .8vh #7a2ad088!important;min-height:3.6vh!important;padding:.35vh 1vh!important;font-size:max(10px,2.55vh)!important}
+.r20-pill.cy,.r20-names.t .r20-pill{background:linear-gradient(#a8fbff 0%,#3fd8ea 45%,#12a8c8 100%)!important;border-color:#dcffff!important;text-shadow:0 .15vh .3vh #04485a!important}
+.r20-pill.hl{background:linear-gradient(#ffe9a0,#e6b432 55%,#c8901a)!important;border-color:#fff6c8!important;color:#fff!important;text-shadow:0 .15vh .3vh #6a4a00!important;transform:none!important}
+.r20-pill.ok,.r20-pill.used,.r20-names .r20-pill.cy.ok,.r20-names .r20-pill.cy.used{opacity:.4!important;filter:saturate(.6)}
+.r20-pill.ko{opacity:.4!important}
+/* listas: morado a la IZQUIERDA, turquesa a la DERECHA, como en la tele */
+.r20-names,.r20-c2list{position:absolute!important;top:24vh!important;left:5vw!important;right:auto!important;width:19vw!important;min-width:26vh;gap:1.25vh!important;display:flex;flex-direction:column}
+.r20-names.t{left:auto!important;right:5vw!important}
+/* barra inferior del color del equipo con el texto */
+.r20-def{left:31vw!important;right:33vw!important;bottom:3.4vh!important;min-height:8.6vh!important;border-radius:1.4vh!important;font-family:F!important;font-weight:700!important;font-size:max(12px,3.4vh)!important;line-height:1.15!important;color:#fff!important;
+ background:linear-gradient(#e8b0ff 0%,#b35cf8 40%,#8a34e6 100%)!important;border:.25vh solid #f6e4ff!important;box-shadow:0 0 1.6vh #a04aff99!important;text-shadow:0 .2vh .3vh #3a0a6a}
+.r20-def.cy{background:linear-gradient(#b4fcff 0%,#40d6ea 45%,#0fa4c4 100%)!important;border-color:#e0ffff!important;box-shadow:0 0 1.6vh #2ad8f099!important;text-shadow:0 .2vh .3vh #04485a}
+.r20-def.ok,.r20-def.cy.ok{background:linear-gradient(#b0ffb8,#3ad85a 50%,#18a83a)!important}
+.r20.nocd .r20-def,.r20-def.ancho{right:6vw!important;left:24vw!important}
+/* reloj circular: relleno del color del equipo, aro verde grueso y fino aro blanco */
+.r20-ring{width:14vh!important;height:14vh!important}
+.r20-ring circle.bk{fill:#9a3ee8!important;stroke:#ffffff!important;stroke-width:4!important}
+.r20-ring circle.fg{stroke:#2fd25a!important;stroke-width:12!important}
+.r20-ring.half circle.fg{stroke:#2fd25a!important}.r20-ring.end circle.fg{stroke:#ff3a3a!important}
+.r20-ring .n{font-family:F!important;font-weight:700;font-size:6vh!important;color:#fff;text-shadow:0 .2vh .4vh #3a0a6a}
+/* rejilla 4x4 de sílabas (Palabras ocultas) */
+.r20-grid{left:5vw!important;top:22vh!important;grid-template-columns:repeat(4,10.6vh)!important;gap:1vh!important}
+.r20-grid .s{height:10.6vh!important;border-radius:1.6vh!important;font-size:4vh!important;color:#fff!important;text-shadow:0 .2vh .3vh #3a0a6a;background:linear-gradient(#e2bcff,#a95cf6 50%,#8a3ee8)!important;border:.25vh solid #f4e2ff;box-shadow:0 0 1vh #8a3ee866!important;opacity:1}
+.r20-grid .s.hl,.r20-grid .s.sel{background:linear-gradient(#ffe9a0,#e6b432 55%,#c8901a)!important;transform:none!important}
+.r20-grid .s.used{opacity:.35!important;filter:saturate(.5)}
+/* Cantando espero: pulsadores cilíndricos (base del color del equipo, cuerpo gris oscuro, luz frontal) y reloj central «15» de borde partido */
+.r20-puls{width:11vh!important;height:24vh!important;bottom:0!important;border-radius:2vh 2vh .8vh .8vh!important;border:none!important;font-size:0!important;background:linear-gradient(90deg,#3a3a44,#6a6a76 45%,#2a2a32)!important;box-shadow:inset 0 1.4vh 0 #8a8a96!important;overflow:visible}
+.r20-puls::after{content:'';position:absolute;left:50%;top:7vh;width:7vh;height:7vh;margin-left:-3.5vh;border-radius:50%;background:radial-gradient(circle,#ffffffaa,#c8c8d4 60%,#8a8a96);box-shadow:0 0 1vh #fff4}
+.r20-puls.p{border-bottom:3.5vh solid #c62ad8!important}.r20-puls.tq{border-bottom:3.5vh solid #2a9ae8!important}
+.r20-puls.p::before,.r20-puls.tq::before{content:'';position:absolute;left:0;right:0;top:-.6vh;height:1.2vh;border-radius:50%;background:#c62ad8}.r20-puls.tq::before{background:#2a9ae8}
+.r20-puls.lit::after{background:radial-gradient(circle,#fff,#fff 60%,#e8f4ff);box-shadow:0 0 4vh 1vh #fff}.r20-puls.lit::before{background:#fff!important;box-shadow:0 0 2vh #fff}
+.r20-puls.verde::after{background:radial-gradient(circle,#d8ffd8,#3ae85a 60%,#18a83a);box-shadow:0 0 4vh 1vh #3ae85a}
+.r20-ring.multi circle.bk{fill:#3a8ad8!important;stroke:none!important}
+.r20-ring.multi{filter:none!important;border-radius:50%;background:conic-gradient(from 225deg,#ff5ad8 0 50%,#2ae0f0 50% 100%);padding:.7vh;box-sizing:border-box}
+.r20-ring.multi circle.fg{stroke:#ffffff00!important}
+.r20-songs{display:none}.r20-songs.show{display:grid}
+/* mosca y hashtag como en la emisión */
+.r20 .hash{font-family:Arial,Helvetica,sans-serif!important;font-weight:700}
+.r20-bar{display:none!important}
+.r20.ce .sub{bottom:auto!important;top:9vh!important}.r20.ce .r20-ring.multi{width:15vh!important;height:15vh!important}
+.r20-names .r20-pill.ok{opacity:1!important;filter:none!important;background:linear-gradient(#ffe9a0,#e6b432 55%,#c8901a)!important;border-color:#fff6c8!important;text-shadow:0 .15vh .3vh #6a4a00!important}
+.r20-def.ok,.r20-def.cy.ok{background:linear-gradient(#e8b0ff 0%,#b35cf8 40%,#8a34e6 100%)!important}
+/* 2.1 · medidas sacadas de los fotogramas reales (proporciones de pantalla) */
+.r20-ring:not(.multi):not(.sphere){width:12.5vh!important;height:12.5vh!important}
+.r20-def.ancho,.r20.nocd .r20-def{left:30vw!important;right:30vw!important;bottom:3.4vh!important;min-height:8vh!important;font-size:max(11px,2.9vh)!important}
+.r20-c2bar{left:27vw!important;right:30.5vw!important;bottom:3.4vh!important;height:8vh!important;border-radius:1.4vh!important;font-family:F!important;font-weight:700;font-size:4.4vh!important;letter-spacing:.2vh!important;background:linear-gradient(#e8b0ff 0%,#b35cf8 40%,#8a34e6 100%)!important;border:.25vh solid #f6e4ff!important}
+.r20-box{width:4.6vw!important;min-width:7vh;bottom:3.4vh!important;height:8vh;box-sizing:border-box;border-radius:1vh!important;background:linear-gradient(#e8b0ff,#9a44ee)!important;border:.25vh solid #f6e4ff!important;display:flex;flex-direction:column;justify-content:center}
+.r20-box.a{right:24.9vw!important}.r20-box.c{right:20vw!important}
+.r20-box .k{font-size:max(7px,1.15vh)!important;font-family:F!important;font-weight:700}
+.r20-box .v{font-size:4.6vh!important;font-family:F!important;font-weight:700}
+.r20-c2list{gap:.75vh!important}
+.r20-c2list .r20-pill{min-height:3.1vh!important;font-size:max(9px,2.2vh)!important;padding:.2vh .8vh!important}
+.r20-ocbar{left:20vw!important;right:28vw!important;bottom:3.4vh!important;min-height:8vh!important;padding:.6vh 2vh!important;border-radius:1.4vh!important;font-family:F!important;font-weight:700;font-size:max(11px,2.8vh)!important;background:linear-gradient(#e8b0ff 0%,#b35cf8 40%,#8a34e6 100%)!important;border:.25vh solid #f6e4ff!important}
+.r20-grid{top:21vh!important;grid-template-columns:repeat(4,9.6vh)!important;gap:.9vh!important}
+.r20-grid .s{height:9.6vh!important;font-size:3.5vh!important}
+.r20-mosca{position:absolute;right:2.2vw;bottom:3.2vh;height:6.5vh;width:auto;z-index:40;pointer-events:none;opacity:.92;filter:drop-shadow(0 0 .3vh #0006)}
+/* pulsador real: luz frontal del color del equipo en reposo, blanca al pulsar, verde al acertar */
+.r20-puls.p::after{background:radial-gradient(circle at 45% 40%,#f08aff,#c414d8 65%,#8a0aa0)!important;box-shadow:0 0 1.6vh #d02ae888}
+.r20-puls.tq::after{background:radial-gradient(circle at 45% 40%,#9af4ff,#18c0ec 65%,#0a86b8)!important;box-shadow:0 0 1.6vh #2ad8f088}
+.r20-puls.lit::after{background:radial-gradient(circle,#fff,#fff 60%,#e8f4ff)!important;box-shadow:0 0 4vh 1vh #fff!important}
+.r20-puls.verde::after{background:radial-gradient(circle,#d8ffd8,#3ae85a 60%,#18a83a)!important;box-shadow:0 0 4vh 1vh #3ae85a!important}
+.r20.ce .layer::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:.5vh;margin-left:-.25vh;background:#f4f8ff;box-shadow:0 0 1vh #9cd8ff;z-index:1;pointer-events:none}
+.r20.ce .layer::after{content:'';position:absolute;inset:0;border:.5vh solid #f4f8ff;pointer-events:none;z-index:1}
+
+/* 2.1 · bote real acumulado en La Rueda (200.000 € + 6.000 € por programa sin ganador) */
+.r20-botepill{position:absolute;left:2.5vh;top:6.5vh;z-index:6;display:flex;flex-direction:column;align-items:center;padding:.6vh 2.4vh;border-radius:4vh;background:#160a5a;border:.45vh solid #ff4ad8;box-shadow:0 0 1.6vh #7ff8ff;color:#fff;line-height:1}
+.r20-botepill small{font-size:1.5vh;letter-spacing:.3vh;opacity:.9}.r20-botepill b{font-family:T,Arial Black,sans-serif;font-size:3.6vh}
+/* 2.3 · LA RUEDA ES AZUL (corrección de Iker). Colores muestreados del programa real (ep. 08/10/2026, 38:20–43:20):
+   letra pendiente: disco #0568BF con aro claro #49A6ED · letra en juego: aro cian #7FD6FB · acierto: verde #1DB151 · fallo: rojo #CB4549 · fondo #187ECF */
+#r20 .r20-rosco .b,.r20-rosco .b,.r20-rosco .b.pas{background:radial-gradient(circle at 50% 45%,#0b6cc4 0,#0568bf 58%,#2f8fdc 72%,#49a6ed 82%,#0a4a94 100%);border-color:#063c7a;box-shadow:none}
+#r20 .r20-rosco .b span,.r20-rosco .b span{-webkit-text-stroke:.2vh #04305f;color:#fff}
+#r20 .r20-rosco .b.ok,.r20-rosco .b.ok{background:radial-gradient(circle at 50% 45%,#22b856 0,#1db151 58%,#4ccc76 74%,#7fe39a 84%,#0d7a34 100%);border-color:#0a5a26;box-shadow:none}
+#r20 .r20-rosco .b.ok span,.r20-rosco .b.ok span{-webkit-text-stroke:.2vh #08401c}
+#r20 .r20-rosco .b.ko,.r20-rosco .b.ko{background:radial-gradient(circle at 50% 45%,#d24d51 0,#cb4549 58%,#dc6a6d 74%,#ee9496 84%,#8a1e22 100%);border-color:#6a1418;box-shadow:none}
+#r20 .r20-rosco .b.ko span,.r20-rosco .b.ko span{-webkit-text-stroke:.2vh #4a0c0e}
+#r20 .r20-rosco .b.cur,.r20-rosco .b.cur{background:radial-gradient(circle at 50% 45%,#1268d4 0,#0f62cc 56%,#3d9ae6 64%,#7fd6fb 72%,#a8e8ff 82%,#2f8fdc 100%);border-color:#bff0ff;box-shadow:0 0 1.6vh .4vh #7fd6fbaa}
+#r20 .r20-rosco .b.cur.ok{background:radial-gradient(circle at 50% 45%,#22b856 0,#1db151 58%,#4ccc76 74%,#7fe39a 84%,#0d7a34 100%)}
+#r20 .mini i,#r20 .r20-split .mini i,#r20 .r20-wide .mini i,#r20 .r20-split .mini i.pasa,#r20 .r20-wide .mini i.pasa,.mini i{background:#0568bf;box-shadow:inset 0 0 0 .35vh #49a6ed}
+#r20 .mini i.ok,#r20 .r20-split .mini i.ok,#r20 .r20-wide .mini i.ok,.mini i.ok{background:#1db151;box-shadow:inset 0 0 0 .35vh #7fe39a}
+#r20 .mini i.ko,#r20 .r20-split .mini i.ko,#r20 .r20-wide .mini i.ko,.mini i.ko{background:#cb4549;box-shadow:inset 0 0 0 .35vh #ee9496}
+#r20 .mini i.cur,#r20 .r20-split .mini i.cur,#r20 .r20-wide .mini i.cur,.mini i.cur{background:#0f62cc;color:#fff;box-shadow:0 0 0 .4vh #7fd6fb}
+
+/* 2.3 · pantalla partida: solo las dos ruedas pequeñas (fuera el aro grande y el contador de debajo, que se montaban encima) */
+.r20-duelo>.r20-rosco,.r20-duelo>.r20-ac,.r20-duelo>.r20-seglbl{visibility:hidden!important}
+
+/* 2.3 · RÓTULOS copiados de los del programa (refs de Iker rotulo1-7, medidos sobre 1920×1080 → vh). Se anclan al cuadro 16:9 centrado. */
+@font-face{font-family:BCB;src:url(../img/BarlowCondensed-Black.ttf)}
+@font-face{font-family:BCD;src:url(../img/BarlowCondensed-Bold.ttf)}
+@font-face{font-family:BCI;src:url(../img/BarlowCondensed-ExtraBoldItalic.ttf)}
+#r20 .r20-rot{position:absolute;top:0;bottom:0;left:max(0px,calc(50vw - 88.889vh));width:177.78vh;pointer-events:none;z-index:8;--b1:#9a24e8;--b2:#b550f4;--bl:#e9a8ff;--bd:#6a12b8;--ed:#f0c8ff;--ea:rgba(240,200,255,.58);animation:r20rotIn .45s cubic-bezier(.2,1.2,.4,1) both}
+#r20 .r20-rot.t{--b1:#2aa4bc;--b2:#54b6c3;--bl:#b8fbff;--bd:#137f96;--ed:#c8fbff;--ea:rgba(200,251,255,.58)}
+#r20 .r20-rot .nom{position:absolute;left:15.2vh;top:76.3vh;width:68vh;height:7vh;box-sizing:border-box;padding-left:5.6vh;border-radius:3.5vh;display:flex;align-items:center;
+ background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 62%,rgba(255,255,255,.16)),linear-gradient(90deg,var(--bl) 0,var(--b2) 9%,var(--b1) 30%,var(--b1) 88%,var(--b2));
+ box-shadow:0 0 0 .22vh var(--ea),0 .4vh 1vh rgba(0,0,0,.35);font:6.3vh/1 BCB,'Arial Narrow',sans-serif;letter-spacing:.02em;color:#fff;text-shadow:0 .25vh .3vh rgba(40,0,80,.45);white-space:nowrap;overflow:hidden}
+#r20 .r20-rot .bola{position:absolute;left:13.7vh;top:76.1vh;width:7.4vh;height:7.4vh;border-radius:50%;z-index:1;
+ background:radial-gradient(circle at 34% 30%,#fff 0,var(--bl) 14%,var(--b2) 42%,var(--b1) 70%,var(--bd) 100%);box-shadow:0 0 0 .25vh var(--ea),0 .4vh .9vh rgba(0,0,0,.4)}
+#r20 .r20-rot .pls{position:absolute;left:18.9vh;top:84.9vh;display:flex;gap:1.6vh}
+#r20 .r20-rot .pl{height:5.1vh;border-radius:1.6vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:#fff;
+ background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 40%,rgba(255,255,255,.12)),linear-gradient(90deg,var(--bl) 0,var(--b2) 22%,var(--b1) 55%,var(--b2));
+ box-shadow:0 0 0 .2vh var(--ea),0 .3vh .7vh rgba(0,0,0,.3);white-space:nowrap}
+#r20 .r20-rot.dos .pls{left:20.8vh;gap:1.7vh}
+#r20 .r20-rot.dos .pl:nth-child(1){width:27.9vh;padding-left:6vh}
+#r20 .r20-rot.dos .pl:nth-child(2){width:25.4vh}
+#r20 .r20-rot .pl b{font:4.4vh/1 BCB,'Arial Narrow',sans-serif;letter-spacing:.02em}
+#r20 .r20-rot .pl small{font:2.6vh/1 BCD,'Arial Narrow',sans-serif;margin-left:.5vh;margin-top:1.1vh}
+#r20 .r20-rot .pl.prof{width:53vh;justify-content:flex-start;padding-left:4.4vh;font:3.7vh/1 BCI,'Arial Narrow',sans-serif;letter-spacing:.03em;color:rgba(255,236,255,.78)}
+#r20 .r20-rot.t .pl.prof{color:rgba(236,255,255,.82)}
+@keyframes r20rotIn{from{opacity:0;transform:translateX(-6vh)}to{opacity:1;transform:none}}
+
+/* 2.3 · con rótulo en pantalla, el subtítulo sube arriba para no taparlo */
+#r20 .sub.arriba{top:6.5vh!important;bottom:auto!important}
+
+/* 2.3 (paso 2 de 2.1) · turno del equipo rival en pantalla */
+.r20-names.fuera,.r20-c2list.fuera{opacity:.35;filter:saturate(.5);transition:opacity .4s}
+.r20-c2list.fuera{display:none!important}
+.r20-saltar{position:absolute;right:2.5vh;bottom:13vh;z-index:30;font-size:max(11px,2.2vh)!important;padding:.8vh 1.8vh!important}
+/* como en la tele: durante el turno turquesa solo se ve su lista (derecha), su barra turquesa y su reloj */
+#r20 .r20-names.fuera{display:none!important}
+#r20 .r20-def.tq,#r20 .r20-c2bar.tq{background:linear-gradient(#5fe6ee,#14a6bc)!important;border-color:#c8fbff!important;box-shadow:0 0 1.6vh #5ff0f0!important}
+
+/* 2.3 · CON DOS PALABRAS: la pista se ve grande, como la tableta que enseña el famoso en la tele (legible en un Redmi A2: 7vh ≈ 50 px) */
+#r20 .r20-c2clue{left:22vh!important;right:22vh!important;top:auto!important;bottom:13.5vh!important;z-index:12;font:700 max(13px,3vh)/1.25 F,sans-serif;color:#fff;text-shadow:0 .3vh .6vh #000c}
+#r20 .r20-c2clue:empty{display:none}
+#r20 .r20-c2clue b{display:block;width:max-content;max-width:100%;margin:.6vh auto 0;background:#fff;color:#16102e;font:max(22px,7.2vh)/1.05 BCB,'Arial Narrow',sans-serif;letter-spacing:.03em;padding:1.1vh 4vh 1.2vh;border-radius:2.2vh;border:1.1vh solid #2fb8d0;box-shadow:0 0 0 .35vh #0b4a5a,0 1vh 2.4vh #000a;text-shadow:none;animation:r20pista .35s cubic-bezier(.2,1.4,.4,1) both}
+#r20.ce-p .r20-c2clue b,#r20 .r20-c2clue.p b{border-color:#a24ae8;box-shadow:0 0 0 .35vh #3a1070,0 1vh 2.4vh #000a}
+@keyframes r20pista{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+
+/* v2.3 reloj del equipo turquesa (real: aro verde, esfera turquesa) */
+#r20 .r20-ring.tq circle.bk{fill:#3ec4e4!important;stroke:#8e8c90!important;stroke-width:9!important}
+#r20 .r20-ring.tq circle.fg{stroke:#3ed86a}
+
+/* v2.3-prueba2: CON 2 PALABRAS · pista y caja de respuesta separadas (móvil y tableta) */
+#r20 .r20-ans{bottom:11.6vh;z-index:14;flex-wrap:wrap;justify-content:center;max-width:62vw}
+#r20 .r20-c2clue{left:20vh!important;right:20vh!important;top:auto!important;bottom:22.2vh!important;z-index:12}
+#r20:has(.r20-c2clue:not(:empty)) .r20-heard{bottom:38vh}
+#r20 .r20-tiempo{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:20;text-align:center;pointer-events:none;animation:r20pista .35s cubic-bezier(.2,1.4,.4,1) both}
+#r20 .r20-tiempo b{display:block;font:max(28px,10vh)/1 BCB,'Arial Narrow',sans-serif;letter-spacing:.06em;color:#fff;background:linear-gradient(#ff3a4a,#b01020);border:.7vh solid #fff;border-radius:2vh;padding:1.2vh 4.5vh 1.4vh;box-shadow:0 0 0 .4vh #5a0000,0 1.2vh 3vh #000a;text-shadow:0 .3vh .6vh #0008}
+#r20 .r20-tiempo span{display:block;margin-top:1.2vh;font:700 max(14px,3.2vh)/1.15 F,sans-serif;color:#fff;text-shadow:0 .3vh .6vh #000c}
+@media (min-height:500px){
+  #r20 .r20-ans{bottom:12.4vh}
+  #r20 .r20-c2clue{bottom:25vh!important}
+}
+@media (max-height:400px){
+  #r20 .r20-ans{bottom:11.2vh}
+  #r20 .r20-c2clue{bottom:21vh!important}
+  #r20 .r20-c2clue b{font-size:max(20px,6.2vh)!important;padding:.8vh 3vh .9vh!important;border-width:.8vh!important}
+}
+
+/* 2.4 · botón de recuento a petición en La Rueda */
+#r20 .r20-recbtn{font-size:max(11px,2.2vh);background:linear-gradient(#ffd23a,#f0a000);color:#3a1250;white-space:nowrap}
+#r20 .r20-repaso .r20-pill{font-size:max(12px,3vh)}
+
+/* 2.4 · mosca de Telecinco animada (esfera 5 + distintivo TP de Ikeriano + CONTIGO Siempre + oreja) */
+#r20 .t5m{position:absolute;right:1.8vw;bottom:1.6vh;z-index:40;pointer-events:none;display:flex;align-items:flex-end;gap:.7vh;filter:drop-shadow(0 .25vh .45vh #0009)}
+#r20 .t5m *{pointer-events:none}
+#r20 .t5m-ear{width:3.1vh;height:4vh;margin-bottom:2.6vh;opacity:0;animation:t5mFade 1s linear 4.5s forwards}
+#r20 .t5m-main{position:relative;width:15vh;padding-top:1.5vh}
+#r20 .t5m-ball{position:relative;width:6.2vh;height:6.2vh;margin:0 .3vh 0 auto;border-radius:50%;opacity:0;animation:t5mFade .5s linear .5s forwards;
+ background:radial-gradient(circle at 34% 28%,#bff3ff 0%,#5fd3f5 22%,#1aaee4 48%,#0b8cc6 78%,#07699c 100%);
+ box-shadow:inset -.5vh -.6vh 1vh #034e7a99,inset .35vh .35vh .7vh #ffffff80,0 .2vh .4vh #0006}
+#r20 .t5m-ball::before{content:'';position:absolute;left:17%;top:11%;width:30%;height:20%;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,#fff 0%,#ffffffd0 45%,#ffffff00 75%);transform:rotate(-28deg)}
+#r20 .t5m-ball::after{content:'';position:absolute;inset:0;border-radius:50%;border:.12vh solid #ffffff55;box-sizing:border-box}
+#r20 .t5m-5{position:absolute;left:8%;top:8%;width:84%;height:84%}
+#r20 .t5m-tp{position:absolute;right:3.9vh;top:0;width:3.3vh;height:3.3vh;border-radius:.7vh;opacity:0;animation:t5mFade 1s linear 1s forwards;filter:drop-shadow(0 .15vh .3vh #0008)}
+#r20 .t5m-txt{margin-top:.35vh;text-align:right;padding-right:.6vh;white-space:nowrap;color:#fff;font-family:Arial,Helvetica,sans-serif;font-style:italic;font-size:1.55vh;line-height:1.1;text-shadow:0 .12vh .3vh #000c,0 0 .5vh #0008;opacity:0;animation:t5mFade 1s linear 1s forwards}
+#r20 .t5m-txt b{font-weight:900;letter-spacing:.02em}
+#r20 .t5m-txt i{font-weight:400}
+@keyframes t5mFade{from{opacity:0}to{opacity:1}}
+
+/* 2.8 · Con dos palabras: cabecera siempre visible durante toda la prueba */
+#r20 .r20-c2cab{position:absolute;left:50%;top:1.2vh;transform:translateX(-50%);z-index:6;padding:.5vh 3.2vh .7vh;border-radius:2.4vh;background:linear-gradient(#a066ff,#5a1ec8);border:.4vh solid #e0c8ff;box-shadow:0 0 2vh #8a4affaa,0 .5vh 0 #2a0a6a;font-family:T,sans-serif;font-weight:700;font-size:3.8vh;letter-spacing:.5vh;color:#fff;text-shadow:0 .3vh 0 #2a0a6a;white-space:nowrap;pointer-events:none}
+#r20:has(.r20-c2cab) .sub{top:8.6vh}

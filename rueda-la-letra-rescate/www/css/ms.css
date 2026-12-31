@@ -1,0 +1,21 @@
+.msopts{top:52%;width:min(84vw,640px)}
+.msop{font-size:clamp(15px,3.2vh,26px);min-height:8vh;letter-spacing:.06em;text-transform:uppercase;touch-action:manipulation}
+.mslet .msop{min-height:9vh;padding:0;font-family:T}
+.mspaso{grid-column:1/-1;justify-self:center;min-width:30vw}
+.msop.okb{background:linear-gradient(#58e88a,#16a34a);color:#fff}.msop.badb{background:linear-gradient(#ff7a7a,#c81e1e);color:#fff}
+.msespejo .msop,.msespejo.mstiles,.msop.msespejo{transform:scaleX(-1)}
+.msopts.msespejo .msop{transform:scaleX(-1)}
+.mstiles{position:absolute;left:50%;top:16vh;transform:translateX(-50%);display:flex;gap:.6vh}.mstiles .syl{width:7vh;height:7vh;cursor:default}
+.mstiles.msespejo{transform:translateX(-50%) scaleX(-1)}
+.msinfo{position:absolute;left:50%;top:27vh;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mspista,.msprohib{font:800 clamp(12px,2.4vh,18px) F;background:#ffd23aee;color:#3a1a00;border-radius:20px;padding:.5vh 14px}.msprohib{background:#e11d48ee;color:#fff;animation:pop .5s}
+.mschips{position:absolute;left:1vw;top:11vh;display:flex;flex-direction:column;gap:4px;align-items:flex-start;max-width:34vw}
+.mschips span{font:800 clamp(10px,1.9vh,15px) F;background:#0a0f50cc;border:2px solid #ffd23a;border-radius:14px;padding:3px 10px}
+.msnorma{background:#ffffff14;border-radius:12px;padding:.8vh 12px;margin:.6vh 0;text-align:left}.msnorma b{display:block;color:#ffd23a;font:800 clamp(13px,2.5vh,19px) F}.msnorma span{display:block;font:600 clamp(12px,2.2vh,17px) F}.msnorma i{font-size:12px;opacity:.7}.msnorma.off{opacity:.55}
+.msnota{font:700 clamp(12px,2.2vh,16px) F;margin:0 0 1vh;opacity:.9}
+.mslogro{position:fixed;left:50%;top:3vh;transform:translateX(-50%);z-index:50;background:linear-gradient(#ffe27a,#f39a12);color:#3a1a00;border:3px solid #fff;border-radius:20px;padding:1vh 20px;font:900 clamp(14px,2.8vh,22px) F;text-align:center;animation:pop .5s;box-shadow:0 6px 24px #000a}.mslogro small{display:block;font:700 clamp(11px,2vh,15px) F}
+.msnorma.big{text-align:center;padding:2vh 16px;background:#1a1460e0;border:3px solid #3af0ff;animation:msin .35s}
+.msnorma.big b{font:900 clamp(22px,5.5vh,44px) F;margin:.6vh 0}
+.msnorma.big span{font:700 clamp(15px,3vh,24px) F}
+.msnorma.big i{display:block;color:#3af0ff;font:700 clamp(11px,2vh,15px) F}
+@keyframes msin{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
